@@ -1,32 +1,32 @@
 # Aplikasi Keuangan (Indo Currency)
 
-Aplikasi pencatatan keuangan pribadi berbasis **mobile (React Native / Expo)** dengan **backend REST API (Node.js / Express + MySQL)**. Mampu mencatat pemasukan & pengeluaran, mengelola rekening/akun, serta menampilkan laporan dan statistik transaksi.
+A personal finance tracker with a mobile app (React Native / Expo) and a REST API backend (Node.js / Express + MySQL). It records income and expenses, manages accounts, and shows transaction reports and statistics.
 
-## Fitur
+## Features
 
-- **Autentikasi** — Registrasi, login, dan profil pengguna (JWT, password di-hash bcrypt)
-- **Manajemen akun** — Tambah, edit, hapus akun (Tunai, Bank, E-Wallet, dll)
-- **Transaksi** — Catat pemasukan (`income`) & pengeluaran (`expense`), saldo akun otomatis ter-update
-- **Riwayat & filter** — Filter transaksi by tanggal, tipe, kategori, dan akun
-- **Laporan & statistik** — Total pemasukan/pengeluaran, breakdown per kategori
-- **Auto-detect API URL** — Frontend otomatis mendeteksi IP Expo dev server
+- Registration, login, and user profile, using JWT with bcrypt-hashed passwords
+- Create, edit, and delete accounts (cash, bank, e-wallet, and others)
+- Record income (`income`) and expenses (`expense`); account balances update automatically
+- Filter transaction history by date, type, category, and account
+- Reports with total income and expenses and a per-category breakdown
+- The frontend detects the API URL from the Expo dev server IP
 
-## Teknologi
+## Tech stack
 
-**Frontend (`myApp/`)**
+Frontend (`myApp/`):
 - React Native 0.81 + Expo 54
 - React Navigation (native stack)
 - Redux Toolkit + React Redux
 - Axios, AsyncStorage
 - TypeScript
 
-**Backend (`Backend/`)**
+Backend (`Backend/`):
 - Node.js + Express 4
 - MySQL (mysql2, pooling)
 - JWT (`jsonwebtoken`), bcrypt
 - CORS, dotenv
 
-## Struktur Proyek
+## Project structure
 
 ```
 Aplikasi-Keuangan/
@@ -36,24 +36,24 @@ Aplikasi-Keuangan/
 │       ├── controllers/     # auth, account, transaction
 │       ├── middleware/      # auth.middleware.js (JWT)
 │       ├── routes/          # /api/auth, /api/accounts, /api/transactions
-│       └── index.js         # entry point Express
-└── myApp/                   # Frontend React Native (Expo)
-    ├── App.tsx              # Navigasi utama
+│       └── index.js         # Express entry point
+└── myApp/                   # React Native frontend (Expo)
+    ├── App.tsx              # Main navigation
     ├── components/          # header, footer
     ├── pages/               # login, register, home, history, addTransaction, report, accounts
     ├── services/
-    │   └── api.ts           # Axios instance + auto-detect API URL
+    │   └── api.ts           # Axios instance + API URL auto-detection
     └── package.json
 ```
 
-## Prasyarat
+## Requirements
 
-- Node.js (≥ 18)
+- Node.js 18 or newer
 - MySQL server
-- Expo CLI (`npm install -g expo-cli`) atau pakai `npx expo`
-- Emulator Android / perangkat fisik dengan app Expo Go
+- Expo CLI (`npm install -g expo-cli`), or use `npx expo`
+- An Android emulator, or a physical device with the Expo Go app
 
-## Instalasi & Menjalankan
+## Installation and running
 
 ### 1. Backend
 
@@ -62,7 +62,7 @@ cd Backend
 npm install
 ```
 
-Buat file `.env` di folder `Backend/` (contoh):
+Create a `.env` file in the `Backend/` folder, for example:
 
 ```env
 DB_HOST=localhost
@@ -73,13 +73,13 @@ JWT_SECRET=your-secret-key
 PORT=3000
 ```
 
-Jalankan server (auto-reload via nodemon):
+Start the server (nodemon reloads it on changes):
 
 ```bash
 npm run dev
 ```
 
-Server berjalan di `http://0.0.0.0:3000`. Cek kesehatan API:
+The server listens on `http://0.0.0.0:3000`. To check that the API is up, open:
 
 ```
 http://localhost:3000/api/health
@@ -87,7 +87,7 @@ http://localhost:3000/api/health
 
 ### 2. Database
 
-Buat database `indo_currency` lalu jalankan tabel berikut (atau sesuaikan nama tabel di code):
+Create the `indo_currency` database and run the following table definitions (or adjust the table names in the code):
 
 ```sql
 CREATE TABLE users (
@@ -130,37 +130,37 @@ npm install
 npm start        # Expo dev server
 ```
 
-Buka app di emulator (Android: `npm run android`) atau scan QR dengan Expo Go.
+Open the app in an emulator (Android: `npm run android`) or scan the QR code with Expo Go.
 
-Frontend otomatis mendeteksi IP backend dari Expo dev server. Jika gagal, ubah fallback URL di `myApp/services/api.ts`:
+The frontend takes the backend IP from the Expo dev server. If that fails, change the fallback URL in `myApp/services/api.ts`:
 
 ```ts
-return "http://192.168.18.11:3000/api";  // ganti dengan IP komputer Anda
+return "http://192.168.18.11:3000/api";  // replace with your computer's IP
 ```
 
-## API Endpoint
+## API endpoints
 
 Base URL: `http://<host>:3000/api`
 
-| Method | Endpoint                | Deskripsi                          | Auth |
-|--------|-------------------------|------------------------------------|------|
-| POST   | `/auth/register`        | Registrasi pengguna baru           | ❌   |
-| POST   | `/auth/login`           | Login, return JWT token            | ❌   |
-| GET    | `/auth/profile`         | Ambil profil pengguna              | ✅   |
-| GET    | `/accounts`             | Semua akun milik user              | ✅   |
-| POST   | `/accounts`             | Buat akun baru                     | ✅   |
-| PUT    | `/accounts/:id`         | Update akun                        | ✅   |
-| DELETE | `/accounts/:id`         | Hapus akun                         | ✅   |
-| GET    | `/transactions`         | Semua transaksi (support filter)   | ✅   |
-| GET    | `/transactions/stats`   | Statistik income/expense/kategori  | ✅   |
-| POST   | `/transactions`         | Buat transaksi, update saldo       | ✅   |
-| PUT    | `/transactions/:id`     | Update transaksi, koreksi saldo    | ✅   |
-| DELETE | `/transactions/:id`     | Hapus transaksi, koreksi saldo     | ✅   |
-| GET    | `/health`               | Health check server                | ❌   |
+| Method | Endpoint                | Description                          | Auth |
+|--------|-------------------------|--------------------------------------|------|
+| POST   | `/auth/register`        | Register a new user                  | No   |
+| POST   | `/auth/login`           | Log in, returns a JWT token          | No   |
+| GET    | `/auth/profile`         | Get the user profile                 | Yes  |
+| GET    | `/accounts`             | List the user's accounts             | Yes  |
+| POST   | `/accounts`             | Create an account                    | Yes  |
+| PUT    | `/accounts/:id`         | Update an account                    | Yes  |
+| DELETE | `/accounts/:id`         | Delete an account                    | Yes  |
+| GET    | `/transactions`         | List transactions (supports filters) | Yes  |
+| GET    | `/transactions/stats`   | Income/expense/category statistics   | Yes  |
+| POST   | `/transactions`         | Create a transaction, update balance | Yes  |
+| PUT    | `/transactions/:id`     | Update a transaction, fix balance    | Yes  |
+| DELETE | `/transactions/:id`     | Delete a transaction, fix balance    | Yes  |
+| GET    | `/health`               | Server health check                  | No   |
 
-> ✅ = butuh header `Authorization: Bearer <token>`
+Endpoints marked Yes need an `Authorization: Bearer <token>` header.
 
-Contoh request:
+Example request:
 
 ```bash
 # Login
@@ -169,8 +169,8 @@ curl -X POST http://localhost:3000/api/auth/login \
   -d '{"email":"user@mail.com","password":"123456"}'
 ```
 
-## Catatan
+## Notes
 
-- Saldo akun diupdate otomatis saat transaksi dibuat/diubah/dihapus (dalam transaction).
-- Filter transaksi via query params: `startDate`, `endDate`, `type`, `category`, `accountId`.
-- Backend listen di `0.0.0.0` agar bisa diakses emulator Android (`10.0.2.2`) dan device fisik.
+- Account balances update automatically, inside a database transaction, when a transaction is created, updated, or deleted.
+- Filter transactions with the query params `startDate`, `endDate`, `type`, `category`, and `accountId`.
+- The backend listens on `0.0.0.0` so the Android emulator (`10.0.2.2`) and physical devices can reach it.
